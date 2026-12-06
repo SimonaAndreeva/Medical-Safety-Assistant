@@ -6,7 +6,10 @@
 [![Framework: PyTorch Geometric](https://img.shields.io/badge/Framework-PyTorch%20Geometric-red.svg)](https://pytorch-geometric.com/)
 [![DOI](https://img.shields.io/badge/DOI-10.1007%2F978--3--032--42320--7__32-blue.svg)](https://doi.org/10.1007/978-3-032-42320-7_32)
 
-This repository implements a multi-layered computational framework for the **in-silico prediction of drug-drug interactions (DDIs)** to support clinical safety screening. The project compares algorithms of increasing topological complexity—from linear vector similarity to deep heterogeneous graph attention networks—to identify hidden toxicological risks arising from polypharmacy.
+This repository implements a multi-layered computational framework for the **in-silico prediction of drug-drug interactions (DDIs)** as a research tool for drug-safety screening. The project compares algorithms of increasing topological complexity—from linear vector similarity to deep heterogeneous graph attention networks—to identify hidden toxicological risks arising from polypharmacy.
+
+> [!WARNING]
+> **Research code, not for clinical use.** The predictions have not been clinically validated and must not be used to make decisions about patients or medication.
 
 > [!NOTE]
 > This project is the code behind a diploma thesis (written in Bulgarian). The thesis text itself is not included in this repository.
@@ -17,7 +20,7 @@ This code accompanies the paper:
 
 > Simona Andreeva, Asya Andreeva, Hristina Kostadinova, Metodi Traykov. **Evaluating Predictive Models for Drug–Drug Interaction.** In *Computer Science and Education in Computer Science*, Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering (LNICST), pp. 508–519. Springer Nature Switzerland, 2026. [doi:10.1007/978-3-032-42320-7_32](https://doi.org/10.1007/978-3-032-42320-7_32)
 
-After publication I re-tested the reported results and found problems with how the test data was built. See [Re-testing the results](#re-testing-the-results) before relying on the numbers.
+After publication I tested the models for shortcut learning and found that the headline Tier 4 score came from a flaw in how the test data was built. I then designed a stricter test and an order-invariant model. See [Re-testing the results](#re-testing-the-results) for what holds up.
 
 If you use this code, please cite the paper:
 
@@ -151,7 +154,7 @@ CREATE TABLE protein_interactions (
 ## 5. Benchmarking & Validation Results
 
 > [!IMPORTANT]
-> **These are the results as originally reported. I later re-tested them and they do not hold up as stated.** See [Re-testing the results](#re-testing-the-results) below and the full write-up in [docs/tier4-strict-test-findings.md](docs/tier4-strict-test-findings.md).
+> **These are the results as originally reported.** A later check for shortcut learning showed that they overstate what the models learned, and a stricter test gives a clearer picture. See [Re-testing the results](#re-testing-the-results) below and the full write-up in [docs/tier4-strict-test-findings.md](docs/tier4-strict-test-findings.md).
 
 ### Results as originally reported
 
@@ -175,7 +178,7 @@ Tiers 1–3 were scored with five negative-resampling seeds at a 1:10 ratio (1 d
 
 ### Re-testing the results
 
-In October 2026 I re-checked these numbers before presenting them. Three problems came up.
+In October 2026, before presenting this work, I tested whether the models had learned real drug-interaction signal or a shortcut in the data. The check found three things, and led to a stricter test and a fixed Tier 4 model.
 
 **1. The Tier 4 score of 0.9114 came from a shortcut in the test data.** Each negative pair was built by keeping a real pair's first drug and swapping the second for a similar drug. Every real second drug appears in documented interactions, but only about 35% of the swapped-in drugs do. So "is the second drug a known interacting drug?" gives the answer away:
 
