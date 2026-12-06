@@ -4,11 +4,36 @@
 [![Python: 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![Database: PostgreSQL 15](https://img.shields.io/badge/Database-PostgreSQL%2015-blue.svg)](https://www.postgresql.org/)
 [![Framework: PyTorch Geometric](https://img.shields.io/badge/Framework-PyTorch%20Geometric-red.svg)](https://pytorch-geometric.com/)
+[![DOI](https://img.shields.io/badge/DOI-10.1007%2F978--3--032--42320--7__32-blue.svg)](https://doi.org/10.1007/978-3-032-42320-7_32)
 
 This repository implements a multi-layered computational framework for the **in-silico prediction of drug-drug interactions (DDIs)** to support clinical safety screening. The project compares algorithms of increasing topological complexity—from linear vector similarity to deep heterogeneous graph attention networks—to identify hidden toxicological risks arising from polypharmacy.
 
 > [!NOTE]
 > This project is the code behind a diploma thesis (written in Bulgarian). The thesis text itself is not included in this repository.
+
+## Paper
+
+This code accompanies the paper:
+
+> Simona Andreeva, Asya Andreeva, Hristina Kostadinova, Metodi Traykov. **Evaluating Predictive Models for Drug–Drug Interaction.** In *Computer Science and Education in Computer Science*, Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering (LNICST), pp. 508–519. Springer Nature Switzerland, 2026. [doi:10.1007/978-3-032-42320-7_32](https://doi.org/10.1007/978-3-032-42320-7_32)
+
+After publication I re-tested the reported results and found problems with how the test data was built. See [Re-testing the results](#re-testing-the-results) before relying on the numbers.
+
+If you use this code, please cite the paper:
+
+```bibtex
+@inbook{Andreeva_2026,
+  title     = {Evaluating Predictive Models for Drug--Drug Interaction},
+  author    = {Andreeva, Simona and Andreeva, Asya and Kostadinova, Hristina and Traykov, Metodi},
+  booktitle = {Computer Science and Education in Computer Science},
+  series    = {Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering},
+  publisher = {Springer Nature Switzerland},
+  year      = {2026},
+  pages     = {508--519},
+  doi       = {10.1007/978-3-032-42320-7_32},
+  isbn      = {9783032423207}
+}
+```
 
 ---
 

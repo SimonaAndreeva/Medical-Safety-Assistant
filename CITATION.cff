@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Medical Safety Assistant: Multi-Layered Prediction of Drug-Drug Interactions"
+type: software
+authors:
+  - family-names: Andreeva
+    given-names: Simona
+repository-code: "https://github.com/SimonaAndreeva/Medical-Safety-Assistant"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Evaluating Predictive Models for Drug–Drug Interaction"
+  authors:
+    - family-names: Andreeva
+      given-names: Simona
+    - family-names: Andreeva
+      given-names: Asya
+    - family-names: Kostadinova
+      given-names: Hristina
+      orcid: "https://orcid.org/0000-0001-6869-6540"
+    - family-names: Traykov
+      given-names: Metodi
+      orcid: "https://orcid.org/0000-0002-8512-5640"
+  collection-title: "Computer Science and Education in Computer Science"
+  collection-type: proceedings
+  publisher:
+    name: "Springer Nature Switzerland"
+  year: 2026
+  start: 508
+  end: 519
+  doi: "10.1007/978-3-032-42320-7_32"
+  isbn: "9783032423207"
+  issn: "1867-822X"
+  url: "https://doi.org/10.1007/978-3-032-42320-7_32"
