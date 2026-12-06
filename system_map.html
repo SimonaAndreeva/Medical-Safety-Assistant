@@ -1,0 +1,258 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 800px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+             #loadingBar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width: 100%;
+                 height: 800px;
+                 background-color:rgba(200,200,200,0.8);
+                 -webkit-transition: all 0.5s ease;
+                 -moz-transition: all 0.5s ease;
+                 -ms-transition: all 0.5s ease;
+                 -o-transition: all 0.5s ease;
+                 transition: all 0.5s ease;
+                 opacity:1;
+             }
+
+             #bar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width:20px;
+                 height:20px;
+                 margin:auto auto auto auto;
+                 border-radius:11px;
+                 border:2px solid rgba(30,30,30,0.05);
+                 background: rgb(0, 173, 246); /* Old browsers */
+                 box-shadow: 2px 0px 4px rgba(0,0,0,0.4);
+             }
+
+             #border {
+                 position:absolute;
+                 top:10px;
+                 left:10px;
+                 width:500px;
+                 height:23px;
+                 margin:auto auto auto auto;
+                 box-shadow: 0px 0px 4px rgba(0,0,0,0.2);
+                 border-radius:10px;
+             }
+
+             #text {
+                 position:absolute;
+                 top:8px;
+                 left:530px;
+                 width:30px;
+                 height:50px;
+                 margin:auto auto auto auto;
+                 font-size:22px;
+                 color: #000000;
+             }
+
+             div.outerBorder {
+                 position:relative;
+                 top:400px;
+                 width:600px;
+                 height:44px;
+                 margin:auto auto auto auto;
+                 border:8px solid rgba(0,0,0,0.1);
+                 background: rgb(252,252,252); /* Old browsers */
+                 background: -moz-linear-gradient(top,  rgba(252,252,252,1) 0%, rgba(237,237,237,1) 100%); /* FF3.6+ */
+                 background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(252,252,252,1)), color-stop(100%,rgba(237,237,237,1))); /* Chrome,Safari4+ */
+                 background: -webkit-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Chrome10+,Safari5.1+ */
+                 background: -o-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Opera 11.10+ */
+                 background: -ms-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* IE10+ */
+                 background: linear-gradient(to bottom,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* W3C */
+                 filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fcfcfc', endColorstr='#ededed',GradientType=0 ); /* IE6-9 */
+                 border-radius:72px;
+                 box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+             }
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+            <div id="loadingBar">
+              <div class="outerBorder">
+                <div id="text">0%</div>
+                <div id="border">
+                  <div id="bar"></div>
+                </div>
+              </div>
+            </div>
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#ff4444", "font": {"color": "white"}, "id": "ibuprofen", "label": "ibuprofen", "shape": "box", "size": 40, "title": "Drug Node"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "C4PKZ6", "label": " ", "shape": "dot", "size": 15, "title": "Protein: C4PKZ6"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "E0W492", "label": " ", "shape": "dot", "size": 15, "title": "Protein: E0W492"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "O15067", "label": " ", "shape": "dot", "size": 15, "title": "Protein: O15067"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "O60331", "label": " ", "shape": "dot", "size": 15, "title": "Protein: O60331"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "O60427", "label": " ", "shape": "dot", "size": 15, "title": "Protein: O60427"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q14654", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q14654"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P13945", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P13945"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P29074", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P29074"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P34995", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P34995"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q15046", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q15046"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q28044", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q28044"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q62053", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q62053"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q862F3", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q862F3"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q8SPQ9", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q8SPQ9"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q99808", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q99808"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q9BQB6", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q9BQB6"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q9BRS2", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q9BRS2"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q9BWU1", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q9BWU1"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q16878", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q16878"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q96EY9", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q96EY9"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q96JD6", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q96JD6"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P18130", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P18130"}, {"color": "#ff4444", "font": {"color": "white"}, "id": "naproxen", "label": "naproxen", "shape": "box", "size": 40, "title": "Drug Node"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q9H228", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q9H228"}, {"color": "#ff4444", "font": {"color": "white"}, "id": "atenolol", "label": "atenolol", "shape": "box", "size": 40, "title": "Drug Node"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "C3TDZ2", "label": " ", "shape": "dot", "size": 15, "title": "Protein: C3TDZ2"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "C4PKZ2", "label": " ", "shape": "dot", "size": 15, "title": "Protein: C4PKZ2"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P03905", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P03905"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q15758", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q15758"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q15835", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q15835"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q9H2S1", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q9H2S1"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q96PN6", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q96PN6"}, {"color": "#ff4444", "font": {"color": "white"}, "id": "metoprolol", "label": "metoprolol", "shape": "box", "size": 40, "title": "Drug Node"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q8GR70", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q8GR70"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q5T6C5", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q5T6C5"}, {"color": "#ff4444", "font": {"color": "white"}, "id": "sildenafil", "label": "sildenafil", "shape": "box", "size": 40, "title": "Drug Node"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "E0VUR0", "label": " ", "shape": "dot", "size": 15, "title": "Protein: E0VUR0"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "E0VV72", "label": " ", "shape": "dot", "size": 15, "title": "Protein: E0VV72"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P03897", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P03897"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q16445", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q16445"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "O94925", "label": " ", "shape": "dot", "size": 15, "title": "Protein: O94925"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "O94956", "label": " ", "shape": "dot", "size": 15, "title": "Protein: O94956"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "O95136", "label": " ", "shape": "dot", "size": 15, "title": "Protein: O95136"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P00375", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P00375"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P04350", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P04350"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P08172", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P08172"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P11229", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P11229"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P72524", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P72524"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P0ADA1", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P0ADA1"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P11416", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P11416"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q9UQM7", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q9UQM7"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q7L0J3", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q7L0J3"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q7L266", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q7L266"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q80ST6", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q80ST6"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q96I99", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q96I99"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "O00506", "label": " ", "shape": "dot", "size": 15, "title": "Protein: O00506"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P09237", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P09237"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P14644", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P14644"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q26998", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q26998"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q58989", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q58989"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q8IY84", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q8IY84"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q8IYQ7", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q8IYQ7"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q8N4C8", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q8N4C8"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q8N5Z0", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q8N5Z0"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q7Z6V5", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q7Z6V5"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q6DCA0", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q6DCA0"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P62714", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P62714"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P05771", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P05771"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P27361", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P27361"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q16539", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q16539"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q16566", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q16566"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q05655", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q05655"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P61586", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P61586"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P49841", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P49841"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P17252", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P17252"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P84996", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P84996"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P28482", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P28482"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P10997", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P10997"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P01189", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P01189"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P35318", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P35318"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P01275", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P01275"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q7Z4H4", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q7Z4H4"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "O15530", "label": " ", "shape": "dot", "size": 15, "title": "Protein: O15530"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "O43424", "label": "O43424", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Q12879", "label": "Q12879", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "P20963", "label": "P20963", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Q13153", "label": "Q13153", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "P48509", "label": "P48509", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Q15303", "label": "Q15303", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Q15465", "label": "Q15465", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "P41145", "label": "P41145", "shape": "dot", "size": 10}, {"color": "#44aaff", "font": {"color": "white"}, "id": "Q13557", "label": " ", "shape": "dot", "size": 15, "title": "Protein: Q13557"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P41240", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P41240"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P12931", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P12931"}, {"color": "#44aaff", "font": {"color": "white"}, "id": "P67775", "label": " ", "shape": "dot", "size": 15, "title": "Protein: P67775"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "P00533", "label": "P00533", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "P16220", "label": "P16220", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Q9NZV8", "label": "Q9NZV8", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Q00975", "label": "Q00975", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Q13698", "label": "Q13698", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "P09917", "label": "P09917", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Q14524", "label": "Q14524", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Q9P0L9", "label": "Q9P0L9", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "P10636", "label": "P10636", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "O95180", "label": "O95180", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "P07101", "label": "P07101", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Q04760", "label": "Q04760", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Q13224", "label": "Q13224", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "P16615", "label": "P16615", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Q9Y618", "label": "Q9Y618", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Q9UBS5", "label": "Q9UBS5", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Q9UQD0", "label": "Q9UQD0", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "O75469", "label": "O75469", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Q92736", "label": "Q92736", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "P04626", "label": "P04626", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "P18505", "label": "P18505", "shape": "dot", "size": 10}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "P18507", "label": "P18507", "shape": "dot", "size": 10}]);
+                  edges = new vis.DataSet([{"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "C4PKZ6", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "E0W492", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "O15067", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "O60331", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "O60427", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "Q14654", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "P13945", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "P29074", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "P34995", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "Q15046", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "Q28044", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "Q62053", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "Q862F3", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "Q8SPQ9", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "Q99808", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "Q9BQB6", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "Q9BRS2", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "Q9BWU1", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "Q16878", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "Q96EY9", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "Q96JD6", "width": 1}, {"color": "#ff4444", "from": "ibuprofen", "title": "Targets", "to": "P18130", "width": 1}, {"color": "#ff4444", "from": "naproxen", "title": "Targets", "to": "C4PKZ6", "width": 1}, {"color": "#ff4444", "from": "naproxen", "title": "Targets", "to": "E0W492", "width": 1}, {"color": "#ff4444", "from": "naproxen", "title": "Targets", "to": "O60331", "width": 1}, {"color": "#ff4444", "from": "naproxen", "title": "Targets", "to": "O60427", "width": 1}, {"color": "#ff4444", "from": "naproxen", "title": "Targets", "to": "Q28044", "width": 1}, {"color": "#ff4444", "from": "naproxen", "title": "Targets", "to": "Q862F3", "width": 1}, {"color": "#ff4444", "from": "naproxen", "title": "Targets", "to": "Q8SPQ9", "width": 1}, {"color": "#ff4444", "from": "naproxen", "title": "Targets", "to": "Q9BRS2", "width": 1}, {"color": "#ff4444", "from": "naproxen", "title": "Targets", "to": "Q9H228", "width": 1}, {"color": "#ff4444", "from": "naproxen", "title": "Targets", "to": "Q16878", "width": 1}, {"color": "#ff4444", "from": "atenolol", "title": "Targets", "to": "C3TDZ2", "width": 1}, {"color": "#ff4444", "from": "atenolol", "title": "Targets", "to": "C4PKZ2", "width": 1}, {"color": "#ff4444", "from": "atenolol", "title": "Targets", "to": "P03905", "width": 1}, {"color": "#ff4444", "from": "atenolol", "title": "Targets", "to": "Q15758", "width": 1}, {"color": "#ff4444", "from": "atenolol", "title": "Targets", "to": "Q15835", "width": 1}, {"color": "#ff4444", "from": "atenolol", "title": "Targets", "to": "Q9H2S1", "width": 1}, {"color": "#ff4444", "from": "atenolol", "title": "Targets", "to": "Q96PN6", "width": 1}, {"color": "#ff4444", "from": "metoprolol", "title": "Targets", "to": "C3TDZ2", "width": 1}, {"color": "#ff4444", "from": "metoprolol", "title": "Targets", "to": "C4PKZ2", "width": 1}, {"color": "#ff4444", "from": "metoprolol", "title": "Targets", "to": "Q15758", "width": 1}, {"color": "#ff4444", "from": "metoprolol", "title": "Targets", "to": "Q15835", "width": 1}, {"color": "#ff4444", "from": "metoprolol", "title": "Targets", "to": "Q9H2S1", "width": 1}, {"color": "#ff4444", "from": "metoprolol", "title": "Targets", "to": "Q8GR70", "width": 1}, {"color": "#ff4444", "from": "metoprolol", "title": "Targets", "to": "Q5T6C5", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "E0VUR0", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "E0VV72", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "P03897", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "Q16445", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "O94925", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "O94956", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "O95136", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "P00375", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "P04350", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "P08172", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "P11229", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "P72524", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "P0ADA1", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "P11416", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "Q9UQM7", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "Q7L0J3", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "Q7L266", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "Q80ST6", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "Q96I99", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "O00506", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "P09237", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "P14644", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "Q26998", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "Q58989", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "Q8IY84", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "Q8IYQ7", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "Q8N4C8", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "Q8N5Z0", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "Q7Z6V5", "width": 1}, {"color": "#ff4444", "from": "sildenafil", "title": "Targets", "to": "Q6DCA0", "width": 1}, {"color": "#aaaaaa", "from": "P62714", "title": "Interacts With", "to": "Q9UQM7", "width": 1}, {"color": "#aaaaaa", "from": "P05771", "title": "Interacts With", "to": "Q9UQM7", "width": 1}, {"color": "#aaaaaa", "from": "P05771", "title": "Interacts With", "to": "P08172", "width": 1}, {"color": "#aaaaaa", "from": "P05771", "title": "Interacts With", "to": "Q15835", "width": 1}, {"color": "#aaaaaa", "from": "Q15046", "title": "Interacts With", "to": "P27361", "width": 1}, {"color": "#aaaaaa", "from": "Q15046", "title": "Interacts With", "to": "Q16539", "width": 1}, {"color": "#aaaaaa", "from": "Q16566", "title": "Interacts With", "to": "Q9UQM7", "width": 1}, {"color": "#aaaaaa", "from": "Q05655", "title": "Interacts With", "to": "Q99808", "width": 1}, {"color": "#aaaaaa", "from": "P61586", "title": "Interacts With", "to": "O60331", "width": 1}, {"color": "#aaaaaa", "from": "P49841", "title": "Interacts With", "to": "P08172", "width": 1}, {"color": "#aaaaaa", "from": "P17252", "title": "Interacts With", "to": "Q9UQM7", "width": 1}, {"color": "#aaaaaa", "from": "P17252", "title": "Interacts With", "to": "Q14654", "width": 1}, {"color": "#aaaaaa", "from": "P84996", "title": "Interacts With", "to": "P13945", "width": 1}, {"color": "#aaaaaa", "from": "P84996", "title": "Interacts With", "to": "P34995", "width": 1}, {"color": "#aaaaaa", "from": "P28482", "title": "Interacts With", "to": "O15067", "width": 1}, {"color": "#aaaaaa", "from": "P13945", "title": "Interacts With", "to": "P10997", "width": 1}, {"color": "#aaaaaa", "from": "P13945", "title": "Interacts With", "to": "P01189", "width": 1}, {"color": "#aaaaaa", "from": "P13945", "title": "Interacts With", "to": "P35318", "width": 1}, {"color": "#aaaaaa", "from": "P13945", "title": "Interacts With", "to": "P01275", "width": 1}, {"color": "#aaaaaa", "from": "P13945", "title": "Interacts With", "to": "Q7Z4H4", "width": 1}, {"color": "#aaaaaa", "from": "O15530", "title": "Interacts With", "to": "O60331", "width": 1}, {"color": "#aaaaaa", "from": "P29074", "title": "Interacts With", "to": "O43424", "width": 1}, {"color": "#aaaaaa", "from": "P29074", "title": "Interacts With", "to": "Q12879", "width": 1}, {"color": "#aaaaaa", "from": "P29074", "title": "Interacts With", "to": "P20963", "width": 1}, {"color": "#aaaaaa", "from": "Q9BWU1", "title": "Interacts With", "to": "Q13153", "width": 1}, {"color": "#aaaaaa", "from": "P09237", "title": "Interacts With", "to": "P48509", "width": 1}, {"color": "#aaaaaa", "from": "P09237", "title": "Interacts With", "to": "Q15303", "width": 1}, {"color": "#aaaaaa", "from": "Q16878", "title": "Interacts With", "to": "Q15465", "width": 1}, {"color": "#aaaaaa", "from": "Q15835", "title": "Interacts With", "to": "P41145", "width": 1}, {"color": "#aaaaaa", "from": "Q14654", "title": "Interacts With", "to": "Q13557", "width": 1}, {"color": "#aaaaaa", "from": "Q14654", "title": "Interacts With", "to": "Q9UQM7", "width": 1}, {"color": "#aaaaaa", "from": "Q8N4C8", "title": "Interacts With", "to": "Q16539", "width": 1}, {"color": "#aaaaaa", "from": "P41240", "title": "Interacts With", "to": "O60331", "width": 1}, {"color": "#aaaaaa", "from": "O60331", "title": "Interacts With", "to": "P12931", "width": 1}, {"color": "#aaaaaa", "from": "P67775", "title": "Interacts With", "to": "Q9UQM7", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "P00533", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "P16220", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "Q12879", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "Q9NZV8", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "Q00975", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "Q13698", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "P09917", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "Q14524", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "Q9P0L9", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "P10636", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "O95180", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "P07101", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "Q04760", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "Q13224", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "P16615", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "Q9Y618", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "Q9UBS5", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "Q9UQD0", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "O75469", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "Q92736", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "P04626", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "P18505", "width": 1}, {"color": "#aaaaaa", "from": "Q9UQM7", "title": "Interacts With", "to": "P18507", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "barnesHut": {
+            "avoidOverlap": 0,
+            "centralGravity": 0.3,
+            "damping": 0.09,
+            "gravitationalConstant": -3000,
+            "springConstant": 0.001,
+            "springLength": 100
+        },
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+                      network.on("stabilizationProgress", function(params) {
+                          document.getElementById('loadingBar').removeAttribute("style");
+                          var maxWidth = 496;
+                          var minWidth = 20;
+                          var widthFactor = params.iterations/params.total;
+                          var width = Math.max(minWidth,maxWidth * widthFactor);
+                          document.getElementById('bar').style.width = width + 'px';
+                          document.getElementById('text').innerHTML = Math.round(widthFactor*100) + '%';
+                      });
+                      network.once("stabilizationIterationsDone", function() {
+                          document.getElementById('text').innerHTML = '100%';
+                          document.getElementById('bar').style.width = '496px';
+                          document.getElementById('loadingBar').style.opacity = 0;
+                          // really clean the dom element
+                          setTimeout(function () {document.getElementById('loadingBar').style.display = 'none';}, 500);
+                      });
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

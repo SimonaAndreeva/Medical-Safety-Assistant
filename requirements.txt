@@ -1,0 +1,14 @@
+numpy
+pandas
+scipy
+scikit-learn
+rdkit
+networkx
+SQLAlchemy
+torch
+tqdm
+psycopg2-binary
+python-dotenv>=1.0.0
+requests
+matplotlib
+pyvis

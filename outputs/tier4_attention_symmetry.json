@@ -1,0 +1,170 @@
+{
+  "protocol": "evaluate_gnn_kfold.py re-run on cpu",
+  "kfold_metrics_mean": {
+    "AUPR": 0.8995599999999999,
+    "AUROC": 0.91458,
+    "Avg_Precision": 0.89962,
+    "EF@1%": 1.89086
+  },
+  "kfold_metrics_sd": {
+    "AUPR": 0.004373373983550943,
+    "AUROC": 0.002696961252966,
+    "Avg_Precision": 0.004329156961811419,
+    "EF@1%": 0.03473658590017158
+  },
+  "A1_by_side_effect_group": {
+    "real record": {
+      "drugs": 631,
+      "alpha_protein_mean": 0.6207206845283508,
+      "alpha_protein_fold_sd": 0.012656841427087784,
+      "alpha_protein_q10_q90": [
+        0.6006701588630676,
+        0.6380775570869446
+      ]
+    },
+    "ATC average": {
+      "drugs": 2122,
+      "alpha_protein_mean": 0.6248064637184143,
+      "alpha_protein_fold_sd": 0.01992795430123806,
+      "alpha_protein_q10_q90": [
+        0.6052418947219849,
+        0.6367900967597961
+      ]
+    },
+    "learned null": {
+      "drugs": 1557,
+      "alpha_protein_mean": 0.8596039414405823,
+      "alpha_protein_fold_sd": 0.05901593714952469,
+      "alpha_protein_q10_q90": [
+        0.8593190908432007,
+        0.8600371479988098
+      ]
+    }
+  },
+  "A1_by_protein_group": {
+    "protein footprint": {
+      "drugs": 1694,
+      "alpha_protein_mean": 0.6674166917800903,
+      "alpha_protein_fold_sd": 0.015149025246500969,
+      "alpha_protein_q10_q90": [
+        0.6029627323150635,
+        0.8594022393226624
+      ]
+    },
+    "no protein footprint": {
+      "drugs": 2616,
+      "alpha_protein_mean": 0.7359760999679565,
+      "alpha_protein_fold_sd": 0.02788715623319149,
+      "alpha_protein_q10_q90": [
+        0.612688422203064,
+        0.8600371479988098
+      ]
+    }
+  },
+  "A1_cross": {
+    "protein footprint / real record": {
+      "drugs": 456,
+      "alpha_protein_mean": 0.621825635433197,
+      "alpha_protein_fold_sd": 0.010306017473340034,
+      "alpha_protein_q10_q90": [
+        0.5989426374435425,
+        0.6405706405639648
+      ]
+    },
+    "protein footprint / ATC average": {
+      "drugs": 928,
+      "alpha_protein_mean": 0.6262009739875793,
+      "alpha_protein_fold_sd": 0.018196895718574524,
+      "alpha_protein_q10_q90": [
+        0.5996900200843811,
+        0.6399374604225159
+      ]
+    },
+    "protein footprint / learned null": {
+      "drugs": 310,
+      "alpha_protein_mean": 0.8578609228134155,
+      "alpha_protein_fold_sd": 0.06035173311829567,
+      "alpha_protein_q10_q90": [
+        0.8558780550956726,
+        0.8610878586769104
+      ]
+    },
+    "no protein footprint / real record": {
+      "drugs": 175,
+      "alpha_protein_mean": 0.6178414225578308,
+      "alpha_protein_fold_sd": 0.02012796327471733,
+      "alpha_protein_q10_q90": [
+        0.6034106016159058,
+        0.6312945485115051
+      ]
+    },
+    "no protein footprint / ATC average": {
+      "drugs": 1194,
+      "alpha_protein_mean": 0.6237226724624634,
+      "alpha_protein_fold_sd": 0.021287180483341217,
+      "alpha_protein_q10_q90": [
+        0.608729898929596,
+        0.6340068578720093
+      ]
+    },
+    "no protein footprint / learned null": {
+      "drugs": 1247,
+      "alpha_protein_mean": 0.8600372076034546,
+      "alpha_protein_fold_sd": 0.0587027482688427,
+      "alpha_protein_q10_q90": [
+        0.8600371479988098,
+        0.8600371479988098
+      ]
+    }
+  },
+  "A2_per_fold": [
+    {
+      "mean_abs_diff": 0.4298427999019623,
+      "median_abs_diff": 0.38142216205596924,
+      "share_flip_at_0.5": 0.49445041174364485,
+      "auroc_ab": 0.9165418939069188,
+      "auroc_ba": 0.5271524326586032,
+      "auroc_avg": 0.8461551872309268
+    },
+    {
+      "mean_abs_diff": 0.44978684186935425,
+      "median_abs_diff": 0.43025118112564087,
+      "share_flip_at_0.5": 0.5162907268170426,
+      "auroc_ab": 0.9099420986026135,
+      "auroc_ba": 0.4949102969318207,
+      "auroc_avg": 0.8257774026618644
+    },
+    {
+      "mean_abs_diff": 0.41715532541275024,
+      "median_abs_diff": 0.32970350980758667,
+      "share_flip_at_0.5": 0.46310888252148996,
+      "auroc_ab": 0.9172669456736808,
+      "auroc_ba": 0.497893079695569,
+      "auroc_avg": 0.836832723048251
+    },
+    {
+      "mean_abs_diff": 0.4445379674434662,
+      "median_abs_diff": 0.3928869366645813,
+      "share_flip_at_0.5": 0.49677650429799425,
+      "auroc_ab": 0.9133242953670331,
+      "auroc_ba": 0.5028999659280301,
+      "auroc_avg": 0.8367167551990542
+    },
+    {
+      "mean_abs_diff": 0.42903634905815125,
+      "median_abs_diff": 0.37869101762771606,
+      "share_flip_at_0.5": 0.48674785100286533,
+      "auroc_ab": 0.9159438346154793,
+      "auroc_ba": 0.5185658882110984,
+      "auroc_avg": 0.8419891872808927
+    }
+  ],
+  "A2_mean": {
+    "mean_abs_diff": 0.43407185673713683,
+    "median_abs_diff": 0.38259096145629884,
+    "share_flip_at_0.5": 0.4914748752766074,
+    "auroc_ab": 0.9146038136331451,
+    "auroc_ba": 0.5082843326850244,
+    "auroc_avg": 0.8374942510841977
+  }
+}

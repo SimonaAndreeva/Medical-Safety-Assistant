@@ -1,0 +1,54 @@
+{
+  "PC1 Vilar-style (chemical neighbours)": [
+    0.8205,
+    0.0081
+  ],
+  "PC2 shared targets (Jaccard)": [
+    0.5402,
+    0.0109
+  ],
+  "PC3 target neighbours": [
+    0.7654,
+    0.0066
+  ],
+  "Tier 3 protein route, both have footprints": [
+    0.4945,
+    0.0049
+  ],
+  "Tier 3 protein route, both have footprints (share of pairs)": [
+    0.6957,
+    0.0048
+  ],
+  "Tier 3 side-effect route, both have footprints": [
+    0.5084,
+    0.0146
+  ],
+  "Tier 3 side-effect route, both have footprints (share of pairs)": [
+    0.203,
+    0.0084
+  ],
+  "Tier 4 symmetric, 30 epochs \u00b7 AUROC": [
+    0.6288,
+    0.0239
+  ],
+  "Tier 4 symmetric, 30 epochs \u00b7 AUPR": [
+    0.5993,
+    0.0259
+  ],
+  "Tier 4 symmetric, 30 epochs \u00b7 EF@1%": [
+    1.3322,
+    0.0862
+  ],
+  "Tier 4 symmetric, 100 epochs \u00b7 AUROC": [
+    0.7181,
+    0.0166
+  ],
+  "Tier 4 symmetric, 100 epochs \u00b7 AUPR": [
+    0.6995,
+    0.0193
+  ],
+  "Tier 4 symmetric, 100 epochs \u00b7 EF@1%": [
+    1.7333,
+    0.0951
+  ]
+}

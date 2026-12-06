@@ -1,0 +1,47 @@
+{
+  "model": "order-free pair encoder, 100 epochs, matched negatives, fold 1",
+  "by_side_effect_data": {
+    "real record": {
+      "drugs": 631,
+      "alpha_protein_mean": 0.517,
+      "q10_q90": [
+        0.436,
+        0.61
+      ]
+    },
+    "ATC average": {
+      "drugs": 2122,
+      "alpha_protein_mean": 0.522,
+      "q10_q90": [
+        0.457,
+        0.597
+      ]
+    },
+    "no record": {
+      "drugs": 1557,
+      "alpha_protein_mean": 0.904,
+      "q10_q90": [
+        0.904,
+        0.905
+      ]
+    }
+  },
+  "by_protein_data": {
+    "has protein footprint": {
+      "drugs": 1694,
+      "alpha_protein_mean": 0.588,
+      "q10_q90": [
+        0.447,
+        0.904
+      ]
+    },
+    "no protein footprint": {
+      "drugs": 2616,
+      "alpha_protein_mean": 0.706,
+      "q10_q90": [
+        0.484,
+        0.904
+      ]
+    }
+  }
+}

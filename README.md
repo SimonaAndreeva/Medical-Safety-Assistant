@@ -1,0 +1,204 @@
+# Medical Safety Assistant: Multi-Layered Prediction of Drug-Drug Interactions
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python: 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
+[![Database: PostgreSQL 15](https://img.shields.io/badge/Database-PostgreSQL%2015-blue.svg)](https://www.postgresql.org/)
+[![Framework: PyTorch Geometric](https://img.shields.io/badge/Framework-PyTorch%20Geometric-red.svg)](https://pytorch-geometric.com/)
+
+This repository implements a multi-layered computational framework for the **in-silico prediction of drug-drug interactions (DDIs)** to support clinical safety screening. The project compares algorithms of increasing topological complexity—from linear vector similarity to deep heterogeneous graph attention networks—to identify hidden toxicological risks arising from polypharmacy.
+
+> [!NOTE]
+> This project is the code behind a diploma thesis (written in Bulgarian). The thesis text itself is not included in this repository.
+
+---
+
+## 1. Project Goal & Scientific Background
+
+In modern clinical practice, polypharmacy (the simultaneous use of multiple drugs) is widespread, particularly among patients with chronic diseases. Unpredictable drug-drug interactions (DDIs) can lead to adverse drug reactions (ADRs) that compromise therapeutic efficacy or cause severe clinical complications.
+
+Given $n$ active compounds, the combinatorial space of unique drug pairs expands quadratically:
+$$\text{Unique Drug Pairs} = \frac{n \times (n - 1)}{2}$$
+With over 1,500 approved molecules, testing all combinations *in-vivo* or *in-vitro* is unfeasible due to cost and time constraints. This framework implements a layered computational architecture to evaluate candidate drug pairs using molecular structure, protein-protein interactome networks, and phenotypic data.
+
+---
+
+## 2. System Architecture & Modality Pipeline
+
+The framework is organized into four sequential tiers to isolate specific biological signals, moving from localized molecular descriptors to global graph-based representations:
+
+```mermaid
+graph TD
+    A["Raw Ingestion Ingest SQL dumps & TSV files"] --> B["ETL Pipeline Load drugs, targets, PPI, & side effects"]
+    B --> C["Feature Extraction & Processing Vectorization & sparse matrices"]
+    
+    subgraph Tiers ["Multi-Tier Modeling Architecture"]
+        C --> T1["Tier 1: Vector Similarity Chemical Tanimoto & Phenotypic Jaccard"]
+        T1 --> T2["Tier 2: Homogeneous PPI Network RWR embedding generation"]
+        T2 --> T3["Tier 3: HIN Meta-Paths D-P-P-D Genomic & D-S-D Phenotypic"]
+        T3 --> T4["Tier 4: Deep GNN Attention Dynamic Modality Fusion (HAN)"]
+    end
+    
+    T4 --> E["Clinical Validation Stratified 5-Fold CV & Asymmetric Evaluation"]
+```
+
+---
+
+## 3. Tier-by-Tier Mathematical Formulations
+
+### Tier 1: Vector Similarity (Linear Space Models)
+Tier 1 represents baseline models that analyze drug features independently using vector comparisons:
+*   **Chemical Modality**: Molecules are represented as 2048-bit binary Morgan fingerprints (radius=2) generated from SMILES strings using RDKit. Similarity is calculated using the **Tanimoto coefficient**:
+    $$T(A, B) = \frac{|A \cap B|}{|A \cup B|} = \frac{\sum (A_i \land B_i)}{\sum (A_i \lor B_i)}$$
+*   **Phenotypic Modality**: Uses clinical side-effect profiles (adverse drug reactions mapped from MedDRA/SIDER). Overlap is computed using the **Jaccard index**.
+*   **Vectorized Computation**: To optimize execution, calculations are computed in bulk using SciPy Compressed Sparse Row (CSR) matrices. This limits operations to non-zero indices, reducing memory usage by 97%.
+
+### Tier 2: Homogeneous Network Models (PPI Interactome)
+Instead of treating drugs as isolated vectors, Tier 2 projects target proteins onto the human Protein-Protein Interaction (PPI) network (STRING v12 database).
+*   **Random Walk with Restart (RWR)**: Simulates a random walker starting at the drug's target proteins to capture neighborhood topology:
+    $$p^{(t+1)} = (1 - r) W p^{(t)} + r p^{(0)}$$
+    Where $W$ is the column-normalized adjacency transition matrix, $p^{(0)}$ is the initial seed vector (probability mass on targets), and $r = 0.10$ is the restart probability.
+*   **Embedding Extraction**: The steady-state probability vector $p^{(\infty)}$ represents the drug's "biological footprint". Similarities between drug embeddings are evaluated using **Cosine Similarity**:
+    $$\text{Sim}(u, v) = \frac{u \cdot v}{\|u\|_2 \|v\|_2}$$
+
+### Tier 3: Heterogeneous Information Networks (HIN)
+Tier 3 constructs a heterogeneous graph containing multiple node types (Drugs, Proteins, Side Effects) and edge types (Drug-Target, Protein-Protein, Drug-SideEffect). We extract specific paths called **Meta-Paths**:
+*   **Genomic Meta-Path ($D - P - P - D$)**: Drug $\rightarrow$ Target $\rightarrow$ Target $\rightarrow$ Drug.
+*   **Phenotypic Meta-Path ($D - S - D$)**: Drug $\rightarrow$ Side Effect $\rightarrow$ Drug.
+*   **The Sparsity Penalty**: Phenotypic paths have sniper-like precision (high Enrichment Factor) but suffer from 60%+ missing data in clinical registries, which collapses global AUROC.
+
+### Tier 4: Deep Graph Neural Networks (GNN)
+To combine the genomic and phenotypic modalities without introducing noise from missing data, Tier 4 implements a **Heterogeneous Attention Network (HAN)**:
+1.  **Feature Encoding**: High-dimensional sparse inputs are projected into a dense $d$-dimensional space:
+    $$h_d = \text{ReLU}(W_e x + b)$$
+2.  **Modality Attention Mechanism**: The model dynamically learns attention weights ($\alpha_{genomic}, \alpha_{pheno}$) to weight the genomic and phenotypic paths for each drug:
+    $$\alpha_m = \frac{\exp(\text{LeakyReLU}(q^T [h_m \| \theta_m]))}{\sum_{k} \exp(\text{LeakyReLU}(q^T [h_k \| \theta_k]))}$$
+3.  **Learnable Null Embeddings**: Unmapped side-effect profiles are represented as a learnable null vector rather than being chemically imputed. The attention mechanism learns to assign $\alpha_{pheno} \approx 0$ for these cases, routing information flow entirely through the genomic path.
+4.  **DDI Classifier**: The fused representations of a drug pair ($z_i, z_j$) are concatenated and passed to a multi-layer perceptron (MLP) with a Sigmoid classifier:
+    $$\hat{y}_{ij} = \text{Sigmoid}(\text{MLP}([z_i \| z_j]))$$
+
+---
+
+## 4. Database Schema & Ingestion
+
+The framework stores relational biological data in a PostgreSQL database using the following schema:
+
+```sql
+-- 1. Main Drug Table
+CREATE TABLE drugs (
+    id SERIAL PRIMARY KEY,
+    external_id TEXT UNIQUE, -- DrugCentral ID
+    generic_name TEXT,
+    smiles TEXT,
+    inchikey TEXT,
+    source TEXT
+);
+
+-- 2. Drug-Drug Interactions
+CREATE TABLE drug_interactions (
+    id SERIAL PRIMARY KEY,
+    drug_a_id INT REFERENCES drugs(id),
+    drug_b_id INT REFERENCES drugs(id),
+    description TEXT,
+    risk_level TEXT,
+    source_id TEXT
+);
+
+-- 3. Targets (Proteins)
+CREATE TABLE drug_targets (
+    id SERIAL PRIMARY KEY,
+    drug_id INT REFERENCES drugs(id),
+    target_name TEXT,
+    target_uniprot_id TEXT,
+    action_type TEXT
+);
+
+-- 4. Protein-Protein Interactions (PPI)
+CREATE TABLE protein_interactions (
+    id SERIAL PRIMARY KEY,
+    protein_a_uniprot TEXT,
+    protein_b_uniprot TEXT,
+    combined_score INT
+);
+```
+
+---
+
+## 5. Benchmarking & Validation Results
+
+Models were validated using a Stratified 5-Fold Cross-Validation protocol on a dataset with a 1:10 imbalance ratio (1 positive DDI to 10 negative pairings) to simulate clinical screening:
+
+| Tier | Model Configuration | AUPR | AUROC | EF@1% |
+| :--- | :--- | :--- | :--- | :--- |
+| **Tier 1** | Chemical Only (Tanimoto) | $0.1142 \pm 0.0004$ | $0.5848 \pm 0.0011$ | $1.36 \pm 0.01$ |
+| **Tier 1** | Phenotypic Only (Jaccard) | $0.3691 \pm 0.0045$ | $0.5917 \pm 0.0003$ | $7.53 \pm 0.07$ |
+| **Tier 1** | Advanced Fusion (Linear $w_{pheno}=1.0$) | $0.1445 \pm 0.0004$ | $0.6194 \pm 0.0010$ | $3.00 \pm 0.04$ |
+| **Tier 2** | Global Homogeneous PPI ($r=0.10$) | $0.4019 \pm 0.0019$ | $0.7851 \pm 0.0002$ | $7.33 \pm 0.08$ |
+| **Tier 3** | Genomic Meta-Path ($D - P - P - D$) | $0.3987 \pm 0.0028$ | $0.7901 \pm 0.0004$ | $6.32 \pm 0.10$ |
+| **Tier 3** | Phenotypic Meta-Path ($D - S - D$)* | $0.3704 \pm 0.0045$ | $0.5915 \pm 0.0003$ | **$7.85 \pm 0.14$** |
+| **Tier 4** | Local GNN (Convergence Ceiling)** | Forced Stop | $0.5061$ | - |
+| **Tier 4** | **DrugSafetyHAN — WSL2/CUDA (5-fold CV)** | **$0.8945 \pm 0.0072$** | **$0.9114 \pm 0.0055$** | $1.83 \pm 0.07$ |
+
+> [!NOTE]
+> * **Sparsity Paradox**: The phenotypic path ($D-S-D$) yields the highest surgical accuracy (EF@1% = 7.85) for drugs with complete SIDER side-effect annotation, but drops global AUROC to 0.59 due to missing entries.
+>
+> ** **Local Convergence Ceiling**: Local training is restricted to 30 epochs and a batch size of 128 to prevent workstation Out-Of-Memory (OOM) errors. The full model was trained via WSL2 with CUDA (NVIDIA GPU) achieving convergence at AUROC=0.9114, which exceeds the CASTER BIOSNAP benchmark (0.910) despite using a 10× harder negative sampling ratio.
+
+---
+
+## 6. Execution Manual
+
+> Setting up on a new computer? Follow [SETUP.md](SETUP.md). It covers copying the data from a working machine, the full rebuild, and a 20-second check that results reproduce.
+
+### Local Installation & Environment Setup
+1.  Clone the repository and navigate to the project directory:
+    ```bash
+    git clone https://github.com/SimonaAndreeva/Medical-Safety-Assistant-.git
+    cd Medical-Safety-Assistant-
+    ```
+2.  Set up the virtual environment:
+    ```bash
+    python -m venv .venv
+    .\.venv\Scripts\activate
+    pip install -r requirements.txt
+    ```
+
+### Database Initialization
+1.  Ensure Docker is running on your system.
+2.  Extract and place the raw `drugcentral.sql.gz` file under [data/raw/](data/raw/).
+3.  Start the Postgres databases:
+    ```bash
+    docker-compose up -d
+    ```
+4.  Execute the ETL pipelines:
+    ```bash
+    $env:PYTHONPATH="."
+    python src/etl/load_drugs.py
+    python src/etl/load_targets.py
+    python src/etl/load_ppi.py
+    ```
+
+### Running Validation Tests
+To run unit tests and verify the similarity computations, execute the following commands:
+```bash
+# Enable UTF-8 encoding for console logging
+$env:PYTHONIOENCODING="utf-8"
+
+# 1. Run similarity unit tests
+python tests/test_similarity_unit.py
+
+# 2. Test chemical similarity extraction
+python tests/test_chemical.py
+
+# 3. Test PPI network similarity
+python tests/test_network.py
+
+# 4. Verify advanced data fusion pipelines
+python src/pipelines/test_fusion_model.py
+```
+
+### Running Interactive Similarity Search
+Run the command-line interface to search for similar drugs based on structure (Tiers 1) or target interactome path similarity (Tier 2):
+```bash
+python main.py
+```
+*Example input:* `sildenafil` or `ibuprofen`.

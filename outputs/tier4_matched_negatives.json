@@ -1,0 +1,113 @@
+{
+  "protocol": "evaluate_gnn_kfold.py with popularity-matched, order-randomised negatives, on cpu",
+  "negatives_check": {
+    "negatives_partner_in_documented_pairs": 1.0,
+    "mean_partner_count_positive_b": 51.95874516544907,
+    "mean_partner_count_negative_c": 47.42372152986678
+  },
+  "mean": {
+    "AUROC": 0.58812,
+    "AUPR": 0.56494,
+    "EF@1%": 1.11732,
+    "AUROC_reversed_order": 0.5785539442741474,
+    "AUROC_both_orders_avg": 0.59864,
+    "AUPR_both_orders_avg": 0.57116,
+    "EF@1%_both_orders_avg": 1.0313400000000001,
+    "mean_abs_order_diff": 0.1460146427154541,
+    "slot1_count": 0.5036457948423058,
+    "slot2_count": 0.4997812849273247,
+    "sum_count": 0.5105130032898576,
+    "min_count": 0.4905752621666341
+  },
+  "sd": {
+    "AUROC": 0.010104137766281693,
+    "AUPR": 0.014883359835736003,
+    "EF@1%": 0.1071909958905131,
+    "AUROC_reversed_order": 0.012513144917254398,
+    "AUROC_both_orders_avg": 0.013704539393938073,
+    "AUPR_both_orders_avg": 0.0173251955255922,
+    "EF@1%_both_orders_avg": 0.1607775307684503,
+    "mean_abs_order_diff": 0.006133035341689992,
+    "slot1_count": 0.005787133315945845,
+    "slot2_count": 0.018701542467960963,
+    "sum_count": 0.012588447105155194,
+    "min_count": 0.00972274456709818
+  },
+  "per_fold": [
+    {
+      "AUROC": 0.5936,
+      "AUPR": 0.5737,
+      "EF@1%": 1.2178,
+      "AUROC_reversed_order": 0.5819046852342207,
+      "AUROC_both_orders_avg": 0.6046,
+      "AUPR_both_orders_avg": 0.5843,
+      "EF@1%_both_orders_avg": 1.1461,
+      "mean_abs_order_diff": 0.14597220718860626,
+      "slot1_count": 0.4973010626537013,
+      "slot2_count": 0.522498579641598,
+      "sum_count": 0.5304210516600247,
+      "min_count": 0.4893626949275259
+    },
+    {
+      "AUROC": 0.593,
+      "AUPR": 0.5706,
+      "EF@1%": 1.1453,
+      "AUROC_reversed_order": 0.5872089803570073,
+      "AUROC_both_orders_avg": 0.6073,
+      "AUPR_both_orders_avg": 0.5771,
+      "EF@1%_both_orders_avg": 1.0737,
+      "mean_abs_order_diff": 0.14582373201847076,
+      "slot1_count": 0.49810251398309524,
+      "slot2_count": 0.5112959514145129,
+      "sum_count": 0.5107357559075628,
+      "min_count": 0.49552228168014556
+    },
+    {
+      "AUROC": 0.5727,
+      "AUPR": 0.5449,
+      "EF@1%": 0.9312,
+      "AUROC_reversed_order": 0.5549346372361474,
+      "AUROC_both_orders_avg": 0.5759,
+      "AUPR_both_orders_avg": 0.5404,
+      "EF@1%_both_orders_avg": 0.7163,
+      "mean_abs_order_diff": 0.15363560616970062,
+      "slot1_count": 0.5084007417837292,
+      "slot2_count": 0.4898253606292231,
+      "sum_count": 0.5059672129128661,
+      "min_count": 0.4898176636480817
+    },
+    {
+      "AUROC": 0.6008,
+      "AUPR": 0.5848,
+      "EF@1%": 1.2178,
+      "AUROC_reversed_order": 0.5903376716939926,
+      "AUROC_both_orders_avg": 0.6145,
+      "AUPR_both_orders_avg": 0.5888,
+      "EF@1%_both_orders_avg": 1.1461,
+      "mean_abs_order_diff": 0.1494854986667633,
+      "slot1_count": 0.502291904417862,
+      "slot2_count": 0.5064354459322995,
+      "sum_count": 0.5139866975640593,
+      "min_count": 0.5039480381934467
+    },
+    {
+      "AUROC": 0.5805,
+      "AUPR": 0.5507,
+      "EF@1%": 1.0745,
+      "AUROC_reversed_order": 0.5783837468493691,
+      "AUROC_both_orders_avg": 0.5909,
+      "AUPR_both_orders_avg": 0.5652,
+      "EF@1%_both_orders_avg": 1.0745,
+      "mean_abs_order_diff": 0.13515616953372955,
+      "slot1_count": 0.5121327513731415,
+      "slot2_count": 0.4688510870189899,
+      "sum_count": 0.491454298404775,
+      "min_count": 0.4742256323839706
+    }
+  ],
+  "A1_alpha_protein_by_side_effect_group": {
+    "real record": 0.5655064582824707,
+    "ATC average": 0.5723735690116882,
+    "learned null": 0.857330858707428
+  }
+}

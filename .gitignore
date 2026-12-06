@@ -1,0 +1,32 @@
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+.venv_wsl/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# --- Data & Large Files ---
+data/raw/*
+data/processed/*
+pgdata/
+*.sql
+*.sql.gz
+*.dump
+medical-safety-data-*.zip
+*.csv
+
+# --- IDE Settings ---
+.vscode/
+.idea/
+
+# --- OS Files ---
+Thumbs.db
+.DS_Store
+
+# --- Secrets ---
+.env
+
+# --- Local drafts ---
+thesis/00_full_thesis.md

@@ -1,0 +1,163 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 800px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97C2FC", "font": {"color": "white"}, "id": 1530, "label": "amitriptyline", "shape": "dot", "size": 30, "title": "ID: 1530"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 2478, "label": "yohimbine", "shape": "dot", "size": 30, "title": "ID: 2478"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 2069, "label": "clomipramine", "shape": "dot", "size": 30, "title": "ID: 2069"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 1411, "label": "desipramine", "shape": "dot", "size": 30, "title": "ID: 1411"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 1381, "label": "nortriptyline", "shape": "dot", "size": 30, "title": "ID: 1381"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 343, "label": "metformin", "shape": "dot", "size": 30, "title": "ID: 343"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 3756, "label": "ioxaglic acid", "shape": "dot", "size": 30, "title": "ID: 3756"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 1280, "label": "atomoxetine", "shape": "dot", "size": 30, "title": "ID: 1280"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 362, "label": "phenelzine", "shape": "dot", "size": 30, "title": "ID: 362"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 354, "label": "tranylcypromine", "shape": "dot", "size": 30, "title": "ID: 354"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 1983, "label": "fluoxetine", "shape": "dot", "size": 30, "title": "ID: 1983"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 1024, "label": "isocarboxazid", "shape": "dot", "size": 30, "title": "ID: 1024"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 2239, "label": "paroxetine", "shape": "dot", "size": 30, "title": "ID: 2239"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 2178, "label": "quinidine", "shape": "dot", "size": 30, "title": "ID: 2178"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 2685, "label": "gatifloxacin", "shape": "dot", "size": 30, "title": "ID: 2685"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 2504, "label": "pioglitazone", "shape": "dot", "size": 30, "title": "ID: 2504"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 693, "label": "selegiline", "shape": "dot", "size": 30, "title": "ID: 693"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 2994, "label": "iodamide", "shape": "dot", "size": 30, "title": "ID: 2994"}, {"color": "#97C2FC", "font": {"color": "white"}, "id": 3525, "label": "fosamprenavir", "shape": "dot", "size": 30, "title": "ID: 3525"}]);
+                  edges = new vis.DataSet([{"color": "red", "dashes": false, "from": 1530, "title": "Known Interaction", "to": 2478, "width": 3}, {"color": "blue", "dashes": true, "from": 1530, "title": "HIN Gen: 0.2273", "to": 2069, "width": 22}, {"color": "blue", "dashes": true, "from": 1530, "title": "HIN Gen: 0.1831", "to": 1411, "width": 18}, {"color": "blue", "dashes": true, "from": 1530, "title": "HIN Gen: 0.2392", "to": 1381, "width": 23}, {"color": "blue", "dashes": true, "from": 1530, "title": "HIN Gen: 0.0840", "to": 343, "width": 8}, {"color": "green", "dashes": [5, 5], "from": 1530, "title": "HIN Pheno: 0.0920", "to": 3756, "width": 9}, {"color": "blue", "dashes": true, "from": 1530, "title": "HIN Gen: 0.1382", "to": 1280, "width": 13}, {"color": "blue", "dashes": true, "from": 1530, "title": "HIN Gen: 0.0617", "to": 362, "width": 6}, {"color": "blue", "dashes": true, "from": 1530, "title": "HIN Gen: 0.0588", "to": 354, "width": 5}, {"color": "blue", "dashes": true, "from": 1530, "title": "HIN Gen: 0.2101", "to": 1983, "width": 21}, {"color": "green", "dashes": [5, 5], "from": 1530, "title": "HIN Pheno: 0.1022", "to": 1024, "width": 10}, {"color": "blue", "dashes": true, "from": 1530, "title": "HIN Gen: 0.1038", "to": 2239, "width": 10}, {"color": "blue", "dashes": true, "from": 1530, "title": "HIN Gen: 0.0956", "to": 2178, "width": 9}, {"color": "blue", "dashes": true, "from": 1530, "title": "HIN Gen: 0.0649", "to": 2685, "width": 6}, {"color": "green", "dashes": [5, 5], "from": 1530, "title": "HIN Pheno: 0.0931", "to": 2504, "width": 9}, {"color": "red", "dashes": false, "from": 2478, "title": "Known Interaction", "to": 2069, "width": 3}, {"color": "red", "dashes": false, "from": 2478, "title": "Known Interaction", "to": 1411, "width": 3}, {"color": "red", "dashes": false, "from": 2478, "title": "Known Interaction", "to": 1381, "width": 3}, {"color": "blue", "dashes": true, "from": 2478, "title": "HIN Gen: 0.0580", "to": 343, "width": 5}, {"color": "blue", "dashes": true, "from": 2478, "title": "HIN Gen: 0.0909", "to": 1280, "width": 9}, {"color": "blue", "dashes": true, "from": 2478, "title": "HIN Gen: 0.0608", "to": 362, "width": 6}, {"color": "blue", "dashes": true, "from": 2478, "title": "HIN Gen: 0.0567", "to": 354, "width": 5}, {"color": "blue", "dashes": true, "from": 2478, "title": "HIN Gen: 0.1582", "to": 1983, "width": 15}, {"color": "blue", "dashes": true, "from": 2478, "title": "HIN Gen: 0.0699", "to": 2239, "width": 6}, {"color": "blue", "dashes": true, "from": 2478, "title": "HIN Gen: 0.0779", "to": 2178, "width": 7}, {"color": "blue", "dashes": true, "from": 2478, "title": "HIN Gen: 0.0620", "to": 2685, "width": 6}, {"color": "blue", "dashes": true, "from": 2069, "title": "HIN Gen: 0.2263", "to": 1411, "width": 22}, {"color": "blue", "dashes": true, "from": 2069, "title": "HIN Gen: 0.2775", "to": 1381, "width": 27}, {"color": "blue", "dashes": true, "from": 2069, "title": "HIN Gen: 0.0583", "to": 343, "width": 5}, {"color": "green", "dashes": [5, 5], "from": 2069, "title": "HIN Pheno: 0.1003", "to": 3756, "width": 10}, {"color": "blue", "dashes": true, "from": 2069, "title": "HIN Gen: 0.1034", "to": 1280, "width": 10}, {"color": "blue", "dashes": true, "from": 2069, "title": "HIN Gen: 0.0668", "to": 362, "width": 6}, {"color": "blue", "dashes": true, "from": 2069, "title": "HIN Gen: 0.0621", "to": 354, "width": 6}, {"color": "blue", "dashes": true, "from": 2069, "title": "HIN Gen: 0.1387", "to": 1983, "width": 13}, {"color": "green", "dashes": [5, 5], "from": 2069, "title": "HIN Pheno: 0.1057", "to": 1024, "width": 10}, {"color": "blue", "dashes": true, "from": 2069, "title": "HIN Gen: 0.0793", "to": 2239, "width": 7}, {"color": "blue", "dashes": true, "from": 2069, "title": "HIN Gen: 0.0761", "to": 2178, "width": 7}, {"color": "blue", "dashes": true, "from": 2069, "title": "HIN Gen: 0.0554", "to": 2685, "width": 5}, {"color": "green", "dashes": [5, 5], "from": 2069, "title": "HIN Pheno: 0.1032", "to": 2504, "width": 10}, {"color": "blue", "dashes": true, "from": 1411, "title": "HIN Gen: 0.1776", "to": 1381, "width": 17}, {"color": "green", "dashes": [5, 5], "from": 1411, "title": "HIN Pheno: 0.0940", "to": 343, "width": 9}, {"color": "green", "dashes": [5, 5], "from": 1411, "title": "HIN Pheno: 0.0908", "to": 3756, "width": 9}, {"color": "blue", "dashes": true, "from": 1411, "title": "HIN Gen: 0.3141", "to": 1280, "width": 31}, {"color": "blue", "dashes": true, "from": 1411, "title": "HIN Gen: 0.0526", "to": 362, "width": 5}, {"color": "blue", "dashes": true, "from": 1411, "title": "HIN Gen: 0.2930", "to": 1983, "width": 29}, {"color": "green", "dashes": [5, 5], "from": 1411, "title": "HIN Pheno: 0.0997", "to": 1024, "width": 9}, {"color": "blue", "dashes": true, "from": 1411, "title": "HIN Gen: 0.2342", "to": 2239, "width": 23}, {"color": "blue", "dashes": true, "from": 1411, "title": "HIN Gen: 0.0566", "to": 2178, "width": 5}, {"color": "green", "dashes": [5, 5], "from": 1411, "title": "HIN Pheno: 0.0934", "to": 2685, "width": 9}, {"color": "green", "dashes": [5, 5], "from": 1411, "title": "HIN Pheno: 0.0920", "to": 2504, "width": 9}, {"color": "blue", "dashes": true, "from": 1381, "title": "HIN Gen: 0.0607", "to": 343, "width": 6}, {"color": "green", "dashes": [5, 5], "from": 1381, "title": "HIN Pheno: 0.0919", "to": 3756, "width": 9}, {"color": "blue", "dashes": true, "from": 1381, "title": "HIN Gen: 0.0908", "to": 1280, "width": 9}, {"color": "blue", "dashes": true, "from": 1381, "title": "HIN Gen: 0.1196", "to": 362, "width": 11}, {"color": "blue", "dashes": true, "from": 1381, "title": "HIN Gen: 0.0978", "to": 354, "width": 9}, {"color": "blue", "dashes": true, "from": 1381, "title": "HIN Gen: 0.1327", "to": 1983, "width": 13}, {"color": "green", "dashes": [5, 5], "from": 1381, "title": "HIN Pheno: 0.1007", "to": 1024, "width": 10}, {"color": "blue", "dashes": true, "from": 1381, "title": "HIN Gen: 0.0703", "to": 2239, "width": 7}, {"color": "blue", "dashes": true, "from": 1381, "title": "HIN Gen: 0.0789", "to": 2178, "width": 7}, {"color": "blue", "dashes": true, "from": 1381, "title": "HIN Gen: 0.0500", "to": 693, "width": 5}, {"color": "blue", "dashes": true, "from": 1381, "title": "HIN Gen: 0.0567", "to": 2685, "width": 5}, {"color": "green", "dashes": [5, 5], "from": 1381, "title": "HIN Pheno: 0.0934", "to": 2504, "width": 9}, {"color": "red", "dashes": false, "from": 343, "title": "Known Interaction", "to": 2994, "width": 3}, {"color": "red", "dashes": false, "from": 343, "title": "Known Interaction", "to": 3756, "width": 3}, {"color": "green", "dashes": [5, 5], "from": 343, "title": "HIN Pheno: 0.0918", "to": 362, "width": 9}, {"color": "green", "dashes": [5, 5], "from": 343, "title": "HIN Pheno: 0.1055", "to": 1983, "width": 10}, {"color": "green", "dashes": [5, 5], "from": 343, "title": "HIN Pheno: 0.0925", "to": 1024, "width": 9}, {"color": "blue", "dashes": true, "from": 343, "title": "HIN Gen: 0.1181", "to": 2178, "width": 11}, {"color": "green", "dashes": [5, 5], "from": 343, "title": "HIN Pheno: 0.0935", "to": 2685, "width": 9}, {"color": "green", "dashes": [5, 5], "from": 343, "title": "HIN Pheno: 0.0951", "to": 2504, "width": 9}, {"color": "green", "dashes": [5, 5], "from": 3756, "title": "HIN Pheno: 0.0883", "to": 362, "width": 8}, {"color": "green", "dashes": [5, 5], "from": 3756, "title": "HIN Pheno: 0.1035", "to": 1983, "width": 10}, {"color": "green", "dashes": [5, 5], "from": 3756, "title": "HIN Pheno: 0.0893", "to": 1024, "width": 8}, {"color": "green", "dashes": [5, 5], "from": 3756, "title": "HIN Pheno: 0.0901", "to": 2685, "width": 9}, {"color": "green", "dashes": [5, 5], "from": 3756, "title": "HIN Pheno: 0.0890", "to": 2504, "width": 8}, {"color": "red", "dashes": false, "from": 1280, "title": "Known Interaction", "to": 362, "width": 3}, {"color": "red", "dashes": false, "from": 1280, "title": "Known Interaction", "to": 354, "width": 3}, {"color": "red", "dashes": false, "from": 1280, "title": "Known Interaction", "to": 1983, "width": 3}, {"color": "red", "dashes": false, "from": 1280, "title": "Known Interaction", "to": 1024, "width": 3}, {"color": "red", "dashes": false, "from": 1280, "title": "Known Interaction", "to": 2239, "width": 3}, {"color": "red", "dashes": false, "from": 1280, "title": "Known Interaction", "to": 2178, "width": 3}, {"color": "red", "dashes": false, "from": 1280, "title": "Known Interaction", "to": 693, "width": 3}, {"color": "red", "dashes": false, "from": 1280, "title": "Known Interaction", "to": 3525, "width": 3}, {"color": "blue", "dashes": true, "from": 362, "title": "HIN Gen: 0.1833", "to": 354, "width": 18}, {"color": "green", "dashes": [5, 5], "from": 362, "title": "HIN Pheno: 0.1094", "to": 1983, "width": 10}, {"color": "blue", "dashes": true, "from": 362, "title": "HIN Gen: 0.2527", "to": 1024, "width": 25}, {"color": "blue", "dashes": true, "from": 362, "title": "HIN Gen: 0.1853", "to": 693, "width": 18}, {"color": "green", "dashes": [5, 5], "from": 362, "title": "HIN Pheno: 0.0922", "to": 2685, "width": 9}, {"color": "blue", "dashes": true, "from": 362, "title": "HIN Gen: 0.1085", "to": 2504, "width": 10}, {"color": "blue", "dashes": true, "from": 354, "title": "HIN Gen: 0.2210", "to": 1024, "width": 22}, {"color": "blue", "dashes": true, "from": 354, "title": "HIN Gen: 0.1572", "to": 693, "width": 15}, {"color": "blue", "dashes": true, "from": 354, "title": "HIN Gen: 0.0948", "to": 2504, "width": 9}, {"color": "green", "dashes": [5, 5], "from": 1983, "title": "HIN Pheno: 0.1090", "to": 1024, "width": 10}, {"color": "blue", "dashes": true, "from": 1983, "title": "HIN Gen: 0.2783", "to": 2239, "width": 27}, {"color": "blue", "dashes": true, "from": 1983, "title": "HIN Gen: 0.0540", "to": 2178, "width": 5}, {"color": "green", "dashes": [5, 5], "from": 1983, "title": "HIN Pheno: 0.1097", "to": 2685, "width": 10}, {"color": "green", "dashes": [5, 5], "from": 1983, "title": "HIN Pheno: 0.1069", "to": 2504, "width": 10}, {"color": "blue", "dashes": true, "from": 1024, "title": "HIN Gen: 0.4180", "to": 693, "width": 41}, {"color": "green", "dashes": [5, 5], "from": 1024, "title": "HIN Pheno: 0.0931", "to": 2685, "width": 9}, {"color": "blue", "dashes": true, "from": 1024, "title": "HIN Gen: 0.2025", "to": 2504, "width": 20}, {"color": "blue", "dashes": true, "from": 693, "title": "HIN Gen: 0.1472", "to": 2504, "width": 14}, {"color": "red", "dashes": false, "from": 2685, "title": "Known Interaction", "to": 2504, "width": 3}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "repulsion": {
+            "centralGravity": 0.1,
+            "damping": 0.09,
+            "nodeDistance": 200,
+            "springConstant": 0.05,
+            "springLength": 200
+        },
+        "solver": "repulsion",
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
