@@ -125,7 +125,12 @@ CREATE TABLE protein_interactions (
 
 ## 5. Benchmarking & Validation Results
 
-Models were validated using a Stratified 5-Fold Cross-Validation protocol on a dataset with a 1:10 imbalance ratio (1 positive DDI to 10 negative pairings) to simulate clinical screening:
+> [!IMPORTANT]
+> **These are the results as originally reported. I later re-tested them and they do not hold up as stated.** See [Re-testing the results](#re-testing-the-results) below and the full write-up in [docs/tier4-strict-test-findings.md](docs/tier4-strict-test-findings.md).
+
+### Results as originally reported
+
+Tiers 1–3 were scored with five negative-resampling seeds at a 1:10 ratio (1 documented DDI to 10 negative pairs). Tier 4 was trained in 5 stratified pair-level folds at a 1:1 ratio.
 
 | Tier | Model Configuration | AUPR | AUROC | EF@1% |
 | :--- | :--- | :--- | :--- | :--- |
@@ -141,7 +146,39 @@ Models were validated using a Stratified 5-Fold Cross-Validation protocol on a d
 > [!NOTE]
 > * **Sparsity Paradox**: The phenotypic path ($D-S-D$) yields the highest surgical accuracy (EF@1% = 7.85) for drugs with complete SIDER side-effect annotation, but drops global AUROC to 0.59 due to missing entries.
 >
-> ** **Local Convergence Ceiling**: Local training is restricted to 30 epochs and a batch size of 128 to prevent workstation Out-Of-Memory (OOM) errors. The full model was trained via WSL2 with CUDA (NVIDIA GPU) achieving convergence at AUROC=0.9114, which exceeds the CASTER BIOSNAP benchmark (0.910) despite using a 10× harder negative sampling ratio.
+> ** **Local Convergence Ceiling**: Local training was restricted to 30 epochs and a batch size of 128 to avoid running out of memory, and stalled at AUROC ≈ 0.506. This is the Tier 4 status in the published paper. The 0.9114 row comes from a later WSL2/CUDA run reported in the thesis. The re-test below shows that 0.9114 does not measure learned interactions.
+
+### Re-testing the results
+
+In October 2026 I re-checked these numbers before presenting them. Three problems came up.
+
+**1. The Tier 4 score of 0.9114 came from a shortcut in the test data.** Each negative pair was built by keeping a real pair's first drug and swapping the second for a similar drug. Every real second drug appears in documented interactions, but only about 35% of the swapped-in drugs do. So "is the second drug a known interacting drug?" gives the answer away:
+
+| Check (original negatives, 1:1) | AUROC |
+| :--- | :---: |
+| Tier 4 as trained, re-run | 0.915 |
+| Same model, each test pair scored in reverse order | **0.508** |
+| No model: how often the second drug appears in training pairs | **0.917** |
+
+A rule that learns nothing matches the model, and the model collapses to chance when the two drugs are swapped.
+
+**2. A stricter test.** I rebuilt the negatives so the shortcut is gone: swapped-in drugs are themselves documented interactors with a similar number of partners, and every pair is in random order (1:1, 13,962 pairs, 5 folds). Popularity-only baselines score 0.49–0.51 on it.
+
+| Method | AUROC, as reported | AUROC, strict test |
+| :--- | :---: | :---: |
+| Tier 1 fusion | 0.6194 | 0.523 |
+| Tier 2 PPI random walk | 0.7851 | 0.492 |
+| Tier 3 D-P-P-D meta-path | 0.7901 | 0.491 |
+| Tier 4 as reported in the thesis | 0.9114 | 0.588 |
+| **Tier 4, order-free pair encoder, 100 epochs** | — | **0.718 ± 0.017** |
+| Reference: Vilar-style method (Vilar et al. 2012) | — | 0.821 |
+| Reference: target neighbours | — | 0.765 |
+
+The test is not impossibly hard: simple methods that compare one drug with the other drug's known partners reach 0.77–0.82. Tiers 1–3 fail because they only compare the two drugs directly. A fixed Tier 4, whose score no longer depends on the order of the two drugs, carries real signal (0.718), but it still falls short of the simple Vilar-style method. Without an ablation, the gain can't be credited to attention specifically.
+
+**3. Tiers 2 and 3 do not reproduce.** With the current feature files on the original 1:10 negatives they give 0.617 and 0.590, not 0.7851 and 0.7901. The code has changed since those runs (for example, the network's degree exponent is now −1.2, not −1.0).
+
+The scripts, results files and the commands to re-run them are in [docs/tier4-strict-test-findings.md](docs/tier4-strict-test-findings.md) and [`outputs/`](outputs/).
 
 ---
 
